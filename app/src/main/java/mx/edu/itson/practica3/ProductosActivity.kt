@@ -1,0 +1,119 @@
+package mx.edu.itson.practica3
+
+import android.content.Context
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.view.ViewParent
+import android.widget.BaseAdapter
+import android.widget.ImageView
+import android.widget.ListView
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class ProductosActivity : AppCompatActivity() {
+
+    var menu: ArrayList<Product> = ArrayList<Product>()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_productos)
+
+        agregarProductos()
+
+        var menuOption: String? = intent.getStringExtra("menuType")
+        agregarProductos(menuOption)
+
+        var listView: ListView = findViewById(R.id.listView) as ListView
+
+        var adaptador: AdaptadorProductos = AdaptadorProductos(this, menu)
+        listView.adapter = adaptador
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+    }
+
+    fun agregarProductos(option: String?){
+        when(option){
+            "Antojitos"->{
+                menu.add(Product("Quesadillas", R.drawable.quesadillas, "Rellenas con su carne favorita, servidas en ensalada. Filled with your choice of meat, served with salad", price = 6.29))
+                menu.add(Product("Huaraches", R.drawable.huaraches, "Tortilla gruesa con frijoles, tu carne favorita, lechuga, queso fresco y crema. Big thick tortilla with beans, your choice of meat, fresh cheese, and sour cream.", price = 11.49))
+                menu.add(Product("Gringas", R.drawable.gringas, "Tortilla de harina con queso, carne al pastor y piña. Flour tortilla filled with cheese, marinated pork and pineapple.", price = 8.39))
+                menu.add(Product("Sincronizadas", R.drawable.sincronizadas, "Tortilla de harina rellena con queso y jamón. Acompañada de lechuga, crema y guacamole. Two four tortillas filled with ham and cheese. Served with lettuce, sour cream, and guacamole.", price = 7.99))
+                menu.add(Product("Sopes", R.drawable.sopes, "Tortilla gruesa cubierta de frijoles, tu carne favorita, lechuga, queso fresco y crema. Fried thick tortilla with beans, your choice of meat, lettuce, fresh cheese, and sour cream.", price = 3.99))
+                menu.add(Product("Tostadas", R.drawable.tostadas, "Tortilla frita con frijoles, tu carne favorita, lechuga, queso fresco, crema y jitomate. Fried tortilla with beans, your choice of meat, lettuce, fresh cheese, sour cream and tomatoes.", price = 4.59))
+            }
+            "Especialidades"->{
+                menu.add(Product("Mojarra frita", R.drawable.mojarra, "Tilapia frita servida con lechuga, cebolla, jitomate, aguacate y tortillas. Fried tilapia served with lettuce, onions, tomatoes, avocado and tortillas.", price = 17.99))
+                menu.add(Product("Ceviche", R.drawable.ceviche, "Tilapia, camarones, aguacate y pico de gallo servido con chips. Tilapia, shrimp, avocado and pico de gallo, served with chips.", price = 6.99))
+                menu.add(Product("Botana de camarones al mojo de ajo", R.drawable.botanacamarones, "Sin descripción.", price = 19.99))
+            }
+            "Combinations"->{
+                menu.add(Product("Tradicional taco combo", R.drawable.combinationtaco, "Tortilla de maíz y tu carne favorita. Servido con arroz y frijoles. Corn taco, your choice of meat, served with rice and beans.", price = 6.99))
+                menu.add(Product("Mexican burritos", R.drawable.burritos, "Tu carne favorita en una tortilla grande de harina rellena con cebolla frita, pico de gallo, sour cream, frijoles y acompañado de arroz. Your choice of meat on a big burrito made of flour tortilla with rice, beans, lettuce, grilled onions, pico de gallo, and sour cream.", price = 13.69))
+                menu.add(Product("Los Portales burritos", R.drawable.burritosportales, "Large flour tortilla filled with grilled cactus, steak, pastor (seasoned pork), grilled onions, rice and beans. Served with a side of lettuce salad, tomatoes, sour cream and guacamole.", price = 14.59))
+                menu.add(Product("Cinco", R.drawable.cinco, "One hard sell taco with your choice of meat, lettuce and cheese. One burrito with your choice of meat, pico de gallo, sour cream, and beans. Served with rice and beans.", price = 10.99))
+                menu.add(Product("Dos amigos", R.drawable.dosamigos, "Two hard shell tacos with your choice of meat topped with lettuce and shredded cheese. Served with a side of rice and beans.", price = 10.99))
+                menu.add(Product("Burrito Pepe", R.drawable.burritopepe, "Flour tortilla filled with your choice of meat with beans, lettuce, sour cream, guacamole and pico de gallo. Served with a side of rice.", price = 10.99))
+                menu.add(Product("Fajita quesadilla", R.drawable.fajitaquesadilla, "Quesadilla extra grande (10 inches), rellena con tu carne favorita, cebolla asada, chile morron. Servida con arroz, frijoles, lechuga, crema y pico de gallo. 10 inches quesadilla filled with your choice of meat, cooked with grilled onions, banana peppers and tomatoes. Served with rice, beas, lettuce, sour cream and pico de gallo.", price = 14.59))
+            }
+            "Tortas"->{
+                menu.add(Product("Torta regular", R.drawable.torta, "All tortas come with lettuce, onions, tomatoes, avocado, sour cream, jalapeno pepper and your choice of meat.", price = 13.39))
+                menu.add(Product("Milanesa de res torta", R.drawable.tortamilanesa, "Breaded steak.", price = 13.99))
+                menu.add(Product("Torta cubana", R.drawable.tortacubana, "Chorizo, asada, jamon, pastor y queso. Mexican sausage, steak, marinated pork, ham, and cheese.", price = 14.49))
+                menu.add(Product("Torta mixta", R.drawable.tortamixta, "Chorizo, asada y pastor. Mexican sausage, steak and marinated por.", price = 13.99))
+                menu.add(Product("Dos amigos", R.drawable.dosamigos, "Two hard shell tacos with your choice of meat topped with lettuce and shredded cheese. Served with a side of rice and beans.", price = 10.99))
+                menu.add(Product("Burrito Pepe", R.drawable.burritopepe, "Flour tortilla filled with your choice of meat with beans, lettuce, sour cream, guacamole and pico de gallo. Served with a side of rice.", price = 10.99))
+                menu.add(Product("Fajita quesadilla", R.drawable.fajitaquesadilla, "Quesadilla extra grande (10 inches), rellena con tu carne favorita, cebolla asada, chile morron. Servida con arroz, frijoles, lechuga, crema y pico de gallo. 10 inches quesadilla filled with your choice of meat, cooked with grilled onions, banana peppers and tomatoes. Served with rice, beas, lettuce, sour cream and pico de gallo.", price = 14.59))
+            }
+        }
+    }
+
+    private class AdaptadorProductos: BaseAdapter{
+        var producto= ArrayList<Product>()
+        var contexto: Context?=null
+
+        constructor(contexto: Context, producto: ArrayList<Product>){
+            this.producto=producto
+            this.contexto=contexto
+        }
+
+        override fun getCount(): Int {
+            return producto.size
+        }
+
+        override fun getItem(position: Int): Any? {
+            return producto[position]
+        }
+
+        override fun getItemId(position: Int): Long {
+            return position.toLong()
+        }
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View? {
+
+            var prod=producto [position]
+            var inflador= LayoutInflater.from(contexto)
+            var vista=inflador.inflate(R.layout.producto_view, null)
+
+            var imagen=vista.findViewById(R.id.producto_img) as ImageView
+            var nombre=vista.findViewById(R.id.producto_nombre) as TextView
+            var desc=vista.findViewById(R.id.producto_desc) as TextView
+            var precio=vista.findViewById(R.id.producto_precio) as TextView
+
+            imagen.setImageResource(prod.image)
+            nombre.setText(prod.name)
+            desc.setText(prod.descripcion)
+            precio.setText("$${prod.price}")
+            return vista
+        }
+    }
+}
