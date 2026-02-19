@@ -23,8 +23,6 @@ class ProductosActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_productos)
 
-        agregarProductos()
-
         var menuOption: String? = intent.getStringExtra("menuType")
         agregarProductos(menuOption)
 
@@ -70,9 +68,20 @@ class ProductosActivity : AppCompatActivity() {
                 menu.add(Product("Milanesa de res torta", R.drawable.tortamilanesa, "Breaded steak.", price = 13.99))
                 menu.add(Product("Torta cubana", R.drawable.tortacubana, "Chorizo, asada, jamon, pastor y queso. Mexican sausage, steak, marinated pork, ham, and cheese.", price = 14.49))
                 menu.add(Product("Torta mixta", R.drawable.tortamixta, "Chorizo, asada y pastor. Mexican sausage, steak and marinated por.", price = 13.99))
-                menu.add(Product("Dos amigos", R.drawable.dosamigos, "Two hard shell tacos with your choice of meat topped with lettuce and shredded cheese. Served with a side of rice and beans.", price = 10.99))
-                menu.add(Product("Burrito Pepe", R.drawable.burritopepe, "Flour tortilla filled with your choice of meat with beans, lettuce, sour cream, guacamole and pico de gallo. Served with a side of rice.", price = 10.99))
-                menu.add(Product("Fajita quesadilla", R.drawable.fajitaquesadilla, "Quesadilla extra grande (10 inches), rellena con tu carne favorita, cebolla asada, chile morron. Servida con arroz, frijoles, lechuga, crema y pico de gallo. 10 inches quesadilla filled with your choice of meat, cooked with grilled onions, banana peppers and tomatoes. Served with rice, beas, lettuce, sour cream and pico de gallo.", price = 14.59))
+                menu.add(Product("Small mexican torta", R.drawable.smallmexican, "Bolillo bread sandwich with your of meat, shredded lettuce, avocado, tomato, onion and sour cream.", price = 11.99))
+            }
+            "Sopas"->{
+                menu.add(Product("Caldo de res", R.drawable.caldores, "Beef ribs and chuck stew with corn, potato, chayote (squash family), cabage, cilantro, onion, zuccini, carrots, lime, and tortillas. DO NOT FORGET OUR SALSA BAR TO MAKE IT MORE FLAVORFULL", price = 8.39))
+                menu.add(Product("Pozole", R.drawable.pozole, "WEDNSDAY - SUNDAY Pork ribs and bonston butt stew with homminy and oregano. DO NOT FORGET OUR SALSA BAR TO MAKE IT MORE FLAVORFULL.", price = 7.99))
+                menu.add(Product("Menudo", R.drawable.menudo, "MENUDO Ancestral broth, silky tripe, come together in a bowl that tastes like Sunday mornings, family kitchens, and stories passed down through generations.", price = 13.99))
+                menu.add(Product("Caldo de camaron", R.drawable.caldocamaron, "Shrimp soup.", price = 13.99))
+                menu.add(Product("Sopa de mariscos", R.drawable.sopamariscos, "Seafood soup", price = 21.99))
+            }
+            "Drinks"->{
+                menu.add(Product("Sodas", R.drawable.sodas, "Sodas 20 oz.", price = 2.99))
+                menu.add(Product("Jarritos", R.drawable.jarritos, "Sin descripción", price = 2.75))
+                menu.add(Product("Menudo", R.drawable.caguama, "Sin descripción", price = 9.99))
+                menu.add(Product("Caldo de camaron", R.drawable.caguamamichelada, "Sin descripción", price = 9.99))
             }
         }
     }
