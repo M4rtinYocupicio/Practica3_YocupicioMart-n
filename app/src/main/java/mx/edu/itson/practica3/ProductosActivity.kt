@@ -102,7 +102,7 @@ class ProductosActivity : AppCompatActivity() {
             "Drinks"->{
                 menu.add(Product("Sodas", R.drawable.sodas, "Sodas 20 oz.", price = 2.99))
                 menu.add(Product("Jarritos", R.drawable.jarritos, "Sin descripción", price = 2.75))
-                menu.add(Product("Menudo", R.drawable.caguama, "Sin descripción", price = 9.99))
+                menu.add(Product("Caguama", R.drawable.caguama, "Sin descripción", price = 9.99))
             }
         }
     }
