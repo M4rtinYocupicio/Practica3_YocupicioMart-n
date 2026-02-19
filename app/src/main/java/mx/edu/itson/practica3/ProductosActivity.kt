@@ -26,6 +26,28 @@ class ProductosActivity : AppCompatActivity() {
         var menuOption: String? = intent.getStringExtra("menuType")
         agregarProductos(menuOption)
 
+        var imagen: ImageView = findViewById(R.id.imageView)
+        when(menuOption){
+            "Antojitos"->{
+                imagen.setImageResource(R.drawable.antojitos)
+            }
+            "Especialidades"->{
+                imagen.setImageResource(R.drawable.especialidades)
+            }
+            "Combinations"->{
+                imagen.setImageResource(R.drawable.combinations)
+            }
+            "Tortas"->{
+                imagen.setImageResource(R.drawable.tortas)
+            }
+            "Sopas"->{
+                imagen.setImageResource(R.drawable.sopas)
+            }
+            "Drinks"->{
+                imagen.setImageResource(R.drawable.drinks)
+            }
+        }
+
         var listView: ListView = findViewById(R.id.listView) as ListView
 
         var adaptador: AdaptadorProductos = AdaptadorProductos(this, menu)
@@ -81,7 +103,6 @@ class ProductosActivity : AppCompatActivity() {
                 menu.add(Product("Sodas", R.drawable.sodas, "Sodas 20 oz.", price = 2.99))
                 menu.add(Product("Jarritos", R.drawable.jarritos, "Sin descripción", price = 2.75))
                 menu.add(Product("Menudo", R.drawable.caguama, "Sin descripción", price = 9.99))
-                menu.add(Product("Caldo de camaron", R.drawable.caguamamichelada, "Sin descripción", price = 9.99))
             }
         }
     }
